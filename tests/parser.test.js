@@ -43,12 +43,14 @@ const {
     parseFc2PageHtml,
     buildDmmCandidatePosterUrls,
     buildPosterFetchPlan,
+    build115OfflinePayload,
+    parse115OfflineResponse,
     compareSemver,
     parseUserscriptVersionFromMeta
 } = require('../115-av-dedup-helper.user.js');
 
 test('版本号导出校验', () => {
-    assert.equal(APP_VERSION, '5.4.0');
+    assert.equal(APP_VERSION, '5.5.0');
 });
 
 test('标准有码、特异片商及自定义前缀/屏蔽词识别', () => {
@@ -488,4 +490,77 @@ test('自动更新语义版本比对与 .meta.js 元信息同步校验', () => {
     assert.ok(userHeaderMatch, '主脚本应包含完整 UserScript 头部注释');
     assert.equal(metaText, userHeaderMatch[0].trim(), '.meta.js 必须与 .user.js 头部元信息保持完全一致');
     assert.equal(parseUserscriptVersionFromMeta(metaText), APP_VERSION);
+});
+
+test('115 离线下载 Payload 组装与响应解析校验', () => {
+    // 1. 空链接兜底
+    const emptyPayload = build115OfflinePayload({ links: [] });
+    assert.equal(emptyPayload.urlCount, 0);
+
+    // 2. 正常链接、签名、CID 与 URL 多格式组装
+    const sampleLinks = [
+        'magnet:?xt=urn:btih:d3b07384d113edec49eaa6238ad5ff00',
+        'ed2k://|file|Sample.mp4|1048576|a1b2c3d4e5f60718293a4b5c6d7e8f90|/',
+        'https://example.com/test.torrent',
+        'not_a_valid_link'
+    ];
+    const payload = build115OfflinePayload({
+        links: sampleLinks,
+        sign: 'abc_sign_123',
+        time: '1732680000',
+        uid: '998877',
+        wpPathId: '2564858236404237611'
+    });
+
+    assert.equal(payload.urlCount, 3);
+    assert.equal(payload.sign, 'abc_sign_123');
+    assert.equal(payload.time, '1732680000');
+    assert.equal(payload.uid, '998877');
+    assert.equal(payload.wpPathId, '2564858236404237611');
+
+    const searchParams = new URLSearchParams(payload.formDataString);
+    assert.equal(searchParams.get('sign'), 'abc_sign_123');
+    assert.equal(searchParams.get('time'), '1732680000');
+    assert.equal(searchParams.get('uid'), '998877');
+    assert.equal(searchParams.get('wp_path_id'), '2564858236404237611');
+    assert.equal(searchParams.get('url[0]'), sampleLinks[0]);
+    assert.equal(searchParams.get('url[1]'), sampleLinks[1]);
+    assert.equal(searchParams.get('url[2]'), sampleLinks[2]);
+    assert.ok(searchParams.get('url').includes(sampleLinks[0]));
+
+    // 3. 根目录或空 CID 时自动省略 wp_path_id
+    const rootPayload = build115OfflinePayload({
+        links: [sampleLinks[0]],
+        wpPathId: '0'
+    });
+    const rootParams = new URLSearchParams(rootPayload.formDataString);
+    assert.equal(rootParams.has('wp_path_id'), false);
+
+    // 4. 解析成功响应（含单个任务结果列表）
+    const successJson = {
+        state: true,
+        errcode: 0,
+        result: [
+            { url: sampleLinks[0], name: 'ABW-015.mp4', state: 1, error_msg: '' },
+            { url: sampleLinks[1], name: 'Sample.mp4', state: 0, error_msg: '任务已存在或格式不支持' }
+        ]
+    };
+    const parsedSuccess = parse115OfflineResponse(successJson);
+    assert.equal(parsedSuccess.ok, true);
+    assert.equal(parsedSuccess.total, 2);
+    assert.equal(parsedSuccess.successCount, 1);
+    assert.equal(parsedSuccess.failedCount, 1);
+    assert.equal(parsedSuccess.results[0].name, 'ABW-015.mp4');
+
+    // 5. 解析异常/未登录响应
+    const failJson = {
+        state: false,
+        errcode: 911,
+        error_msg: '该功能为 VIP 专享'
+    };
+    const parsedFail = parse115OfflineResponse(failJson);
+    assert.equal(parsedFail.ok, false);
+    assert.equal(parsedFail.successCount, 0);
+    assert.equal(parsedFail.failedCount, 1);
+    assert.equal(parsedFail.errorMsg, '该功能为 VIP 专享');
 });

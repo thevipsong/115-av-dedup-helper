@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         老司机工作台
 // @namespace    https://github.com/thevipsong/115-av-dedup-helper
-// @version      5.4.0
-// @description  老司机工作台：专为115网盘与98堂/色花堂打造的一体化影库整理神器。网盘端支持SHA1同源查重、智能优选、模板重命名、归档提取、夜间模式、清单查漏与Anti-WAF装甲；论坛端支持版块与时间快选、批量提取磁力/ed2k/附件，并跨站自动标记[115已有]，内置自动检查与一键升级。
+// @version      5.5.0
+// @description  老司机工作台：专为115网盘与98堂/色花堂打造的一体化影库整理神器。网盘端支持SHA1同源查重、智能优选、模板重命名、归档提取、夜间模式、清单查漏与Anti-WAF装甲；论坛端支持版块与时间快选、批量提取磁力/ed2k/附件、一键推送到115离线下载，并跨站自动标记[115已有]，内置自动检查与一键升级。
 // @author       thevipsong
 // @license      MIT
 // @icon         data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231e293b%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236366f1%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818cf8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2214%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2214%22%20width%3D%2226%22%20height%3D%2233%22%20rx%3D%224.5%22%20transform%3D%22rotate(-10%2028%2030.5)%22%20fill%3D%22url(%23c)%22%20opacity%3D%22.92%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2217%22%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%225.5%22%20fill%3D%22rgba(148%2C163%2C184%2C.18)%22%20stroke%3D%22rgba(226%2C232%2C240%2C.45)%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2231%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22url(%23r)%22%20stroke-width%3D%222.2%22%2F%3E%3Crect%20x%3D%2228.5%22%20y%3D%2227%22%20width%3D%2211%22%20height%3D%228%22%20rx%3D%221.8%22%20fill%3D%22none%22%20stroke%3D%22%23e0f2fe%22%20stroke-width%3D%221.6%22%2F%3E%3Cpolygon%20points%3D%2232.8%2C29.1%2036.6%2C31%2032.8%2C32.9%22%20fill%3D%22%23e0f2fe%22%2F%3E%3Cpath%20d%3D%22M48%209.5L49.4%2013.6L53.5%2015L49.4%2016.4L48%2020.5L46.6%2016.4L42.5%2015L46.6%2013.6Z%22%20fill%3D%22%2334d399%22%2F%3E%3C%2Fsvg%3E
@@ -32,6 +32,7 @@
 // @connect      javtrailers.com
 // @connect      fc2ppvdb.com
 // @connect      fc2cmadb.com
+// @connect      115.com
 // @connect      *
 // @run-at       document-end
 // ==/UserScript==
@@ -39,7 +40,7 @@
 (function () {
     'use strict';
 
-    const APP_VERSION = '5.4.0';
+    const APP_VERSION = '5.5.0';
     const SCRIPT_UPDATE_META_URL = 'https://raw.githubusercontent.com/thevipsong/115-av-dedup-helper/main/115-av-dedup-helper.meta.js';
     const SCRIPT_UPDATE_CDN_META_URL = 'https://cdn.jsdelivr.net/gh/thevipsong/115-av-dedup-helper@main/115-av-dedup-helper.meta.js';
     const SCRIPT_UPDATE_DOWNLOAD_URL = 'https://raw.githubusercontent.com/thevipsong/115-av-dedup-helper/main/115-av-dedup-helper.user.js';
@@ -472,6 +473,177 @@
         const nowDay = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
         const diffDays = Math.ceil((nowDay.getTime() - postDay.getTime()) / (1000 * 60 * 60 * 24));
         return diffDays < maxDays;
+    }
+
+    function build115OfflinePayload({ links = [], sign = '', time = '', uid = '', wpPathId = '' } = {}) {
+        const cleanLinks = (Array.isArray(links) ? links : [])
+            .map(x => String(x || '').trim())
+            .filter(x => /^magnet:\?/i.test(x) || /^ed2k:\/\//i.test(x) || /^https?:\/\//i.test(x));
+
+        const params = new URLSearchParams();
+        if (sign) params.set('sign', String(sign).trim());
+        if (time) params.set('time', String(time).trim());
+        if (uid) params.set('uid', String(uid).trim());
+        const cleanCid = String(wpPathId || '').trim();
+        if (cleanCid && cleanCid !== '0') {
+            params.set('wp_path_id', cleanCid);
+        }
+
+        params.set('url', cleanLinks.join('\n'));
+        cleanLinks.forEach((l, idx) => {
+            params.set(`url[${idx}]`, l);
+        });
+
+        return {
+            formDataString: params.toString(),
+            urlCount: cleanLinks.length,
+            links: cleanLinks,
+            sign: String(sign || '').trim(),
+            time: String(time || '').trim(),
+            uid: String(uid || '').trim(),
+            wpPathId: cleanCid
+        };
+    }
+
+    function parse115OfflineResponse(respJson) {
+        if (!respJson || typeof respJson !== 'object') {
+            return {
+                ok: false,
+                total: 0,
+                successCount: 0,
+                failedCount: 0,
+                errorMsg: '无法解析 115 离线响应数据',
+                results: []
+            };
+        }
+
+        const isOkState = respJson.state === true || respJson.state === 1 || respJson.errcode === 0;
+        const rawResults = Array.isArray(respJson.result)
+            ? respJson.result
+            : (Array.isArray(respJson.data) ? respJson.data : []);
+
+        const results = rawResults.map(item => {
+            if (!item || typeof item !== 'object') return { url: '', name: '', state: 0, errorMsg: '未知状态' };
+            const itemSuccess = item.state === 1 || item.state === true || (!item.error_msg && item.errcode === 0);
+            return {
+                url: String(item.url || ''),
+                name: String(item.name || item.file_name || ''),
+                state: itemSuccess ? 1 : 0,
+                errorMsg: item.error_msg || item.message || (itemSuccess ? '' : '添加失败')
+            };
+        });
+
+        const successCount = results.length > 0
+            ? results.filter(r => r.state === 1).length
+            : (isOkState ? 1 : 0);
+
+        const failedCount = results.length > 0
+            ? results.length - successCount
+            : (isOkState ? 0 : 1);
+
+        const errorMsg = respJson.error_msg || respJson.message || respJson.msg || (isOkState ? '' : '115 离线任务提交被拒绝');
+
+        return {
+            ok: isOkState,
+            total: results.length,
+            successCount,
+            failedCount,
+            errorMsg,
+            results
+        };
+    }
+
+    function request115OfflineSpace(options = {}) {
+        const timeoutMs = options.timeoutMs || 8500;
+        return new Promise((resolve) => {
+            if (typeof GM_xmlhttpRequest !== 'function') {
+                return resolve({ ok: false, notLoggedIn: false, error: '当前环境缺少 GM_xmlhttpRequest 支持' });
+            }
+            try {
+                GM_xmlhttpRequest({
+                    method: 'GET',
+                    url: `https://115.com/?ct=offline&ac=space&_=${Date.now()}`,
+                    headers: {
+                        'Accept': 'application/json, text/javascript, */*; q=0.01',
+                        'Referer': 'https://115.com/web/lixian/'
+                    },
+                    timeout: timeoutMs,
+                    onload: (res) => {
+                        if (res.status >= 200 && res.status < 400 && res.responseText) {
+                            try {
+                                const data = JSON.parse(res.responseText);
+                                if (data && (data.state === true || data.sign)) {
+                                    resolve({
+                                        ok: true,
+                                        sign: data.sign || (data.data && data.data.sign) || '',
+                                        time: data.time || (data.data && data.data.time) || '',
+                                        uid: data.uid || (data.data && data.data.uid) || ''
+                                    });
+                                } else {
+                                    const errMsg = data.error_msg || data.msg || '115 未登录或 Cookie 已过期';
+                                    resolve({
+                                        ok: false,
+                                        notLoggedIn: true,
+                                        error: errMsg
+                                    });
+                                }
+                            } catch (e) {
+                                resolve({ ok: false, notLoggedIn: true, error: '解析 115 空间响应失败，请确认是否已登录 115.com' });
+                            }
+                        } else {
+                            resolve({ ok: false, notLoggedIn: true, error: `请求 115 空间接口失败 (HTTP ${res.status})` });
+                        }
+                    },
+                    onerror: () => resolve({ ok: false, notLoggedIn: false, error: '网络异常，无法连接 115 离线服务器' }),
+                    ontimeout: () => resolve({ ok: false, notLoggedIn: false, error: '请求 115 空间接口超时' })
+                });
+            } catch (e) {
+                resolve({ ok: false, notLoggedIn: false, error: e.message || '调用 115 空间接口异常' });
+            }
+        });
+    }
+
+    function submit115OfflineBatch(links, { sign = '', time = '', uid = '', wpPathId = '', timeoutMs = 15000 } = {}) {
+        return new Promise((resolve) => {
+            if (typeof GM_xmlhttpRequest !== 'function') {
+                return resolve({ ok: false, error: '当前环境缺少 GM_xmlhttpRequest 支持', data: null });
+            }
+            const payload = build115OfflinePayload({ links, sign, time, uid, wpPathId });
+            if (payload.urlCount === 0) {
+                return resolve({ ok: false, error: '无有效下载链接可推送', data: null });
+            }
+            try {
+                GM_xmlhttpRequest({
+                    method: 'POST',
+                    url: 'https://115.com/web/lixian/?ct=lixian&ac=add_task_urls',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                        'Referer': 'https://115.com/web/lixian/',
+                        'Accept': 'application/json, text/javascript, */*; q=0.01',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    data: payload.formDataString,
+                    timeout: timeoutMs,
+                    onload: (res) => {
+                        if (res.status >= 200 && res.status < 400 && res.responseText) {
+                            try {
+                                const json = JSON.parse(res.responseText);
+                                const parsed = parse115OfflineResponse(json);
+                                resolve({ ok: parsed.ok, error: parsed.errorMsg, data: json });
+                            } catch (e) {
+                                resolve({ ok: false, error: '解析 115 离线响应失败', data: null });
+                            }
+                        } else {
+                            resolve({ ok: false, error: `115 服务器返回 HTTP ${res.status}`, data: null });
+                        }
+                    },
+                    onerror: () => resolve({ ok: false, error: '网络异常，提交 115 离线失败', data: null }),
+                    ontimeout: () => resolve({ ok: false, error: '提交 115 离线任务超时', data: null })
+                });
+            } catch (e) {
+                resolve({ ok: false, error: e.message || '调用 115 离线接口异常', data: null });
+            }
+        });
     }
 
     const DEFAULT_SETTINGS = {
@@ -5371,7 +5543,8 @@
             selectTimeIdx: typeof savedState.selectTimeIdx === 'number' ? savedState.selectTimeIdx : -1,
             downloadAttachments: savedState.downloadAttachments !== undefined ? Boolean(savedState.downloadAttachments) : true,
             showResultBox: savedState.showResultBox !== undefined ? Boolean(savedState.showResultBox) : true,
-            collapsed: Boolean(savedState.collapsed)
+            collapsed: Boolean(savedState.collapsed),
+            wpPathId: typeof savedState.wpPathId === 'string' ? savedState.wpPathId : ''
         };
 
         const ownedMeta = gmGetValue(FORUM_OWNED_CODES_GM_KEY, null);
@@ -5455,11 +5628,17 @@
                 const ownedTxt = ownedCodesSet.size > 0 ? ` · 115已有 ${ownedCount}` : '';
                 statEl.textContent = `本页 ${rows.length} 贴 · 已选 ${selectedCount}${ownedTxt}`;
             }
+            const pushBtn = panel.querySelector('#av-forum-push-115');
+            if (pushBtn && !activeAbortCtrl) {
+                pushBtn.textContent = selectedCount > 0
+                    ? `🚀 推送已选到 115 离线 (${selectedCount})`
+                    : `🚀 推送全部到 115 离线 (${rows.length})`;
+            }
             const extractBtn = panel.querySelector('#av-forum-extract-links');
             if (extractBtn && !activeAbortCtrl) {
                 extractBtn.textContent = selectedCount > 0
-                    ? `提取已选磁力/ed2k (${selectedCount})`
-                    : `提取全部磁力/ed2k (${rows.length})`;
+                    ? `📋 提取已选磁力/ed2k (${selectedCount})`
+                    : `📋 提取全部磁力/ed2k (${rows.length})`;
             }
             const ckbAll = document.querySelector('.av-forum-ckb-all');
             if (ckbAll) {
@@ -5843,6 +6022,185 @@
             }
         }
 
+        async function handlePushTo115() {
+            const pushBtn = document.getElementById('av-forum-push-115');
+            const extractBtn = document.getElementById('av-forum-extract-links');
+            if (activeAbortCtrl) {
+                activeAbortCtrl.abort();
+                return;
+            }
+            const posts = getTargetPosts(true);
+            if (posts.length === 0) {
+                showForumToast('当前列表没有可处理的帖子');
+                return;
+            }
+
+            activeAbortCtrl = new AbortController();
+            if (pushBtn) {
+                pushBtn.classList.remove('av-forum-btn-primary');
+                pushBtn.classList.add('av-forum-btn-danger');
+                pushBtn.textContent = `停止提取 (0/${posts.length})`;
+            }
+            if (extractBtn) extractBtn.disabled = true;
+
+            try {
+                // 1. 批量解析帖子提取资源
+                const results = await runBatchQueue(
+                    posts,
+                    async (post) => {
+                        const html = await fetchThreadHtml(post.tid, post.url, activeAbortCtrl.signal);
+                        return extractThreadResources(html, {
+                            baseOrigin: window.location.origin,
+                            includeAttachments: false
+                        });
+                    },
+                    {
+                        concurrency: 3,
+                        delayMs: 180,
+                        signal: activeAbortCtrl.signal,
+                        onProgress: (done, total) => {
+                            if (pushBtn) pushBtn.textContent = `停止提取 (${done}/${total})`;
+                        }
+                    }
+                );
+
+                const allLinks = [];
+                const seenLinks = new Set();
+                const failedPosts = [];
+                let successPostCount = 0;
+
+                results.forEach((res, idx) => {
+                    const post = posts[idx];
+                    if (!res || !res.ok || !res.value) {
+                        failedPosts.push(post);
+                        return;
+                    }
+                    const { links } = res.value;
+                    if (!links || links.length === 0) {
+                        failedPosts.push(post);
+                        return;
+                    }
+                    successPostCount++;
+                    links.forEach(link => {
+                        const key = link.toLowerCase();
+                        if (!seenLinks.has(key)) {
+                            seenLinks.add(key);
+                            allLinks.push(link);
+                        }
+                    });
+                });
+
+                if (allLinks.length === 0) {
+                    showForumToast(`解析 ${posts.length} 贴均未发现磁力/ed2k 链接`, 2800);
+                    return;
+                }
+
+                // 同步复制到剪贴板备用
+                const joined = allLinks.join('\r\n');
+                await copyTextToClipboard(joined);
+
+                // 2. 获取 115 离线 Space 校验凭证
+                if (pushBtn) pushBtn.textContent = '验证 115 登录状态...';
+                const spaceInfo = await request115OfflineSpace();
+                if (!spaceInfo.ok) {
+                    const tip = spaceInfo.notLoggedIn
+                        ? '未检测到 115 登录状态，请先在当前浏览器打开 115.com 登录账号！'
+                        : `115 凭据获取失败: ${spaceInfo.error}`;
+                    showForumToast(tip, 3500);
+
+                    const resultBox = document.getElementById('av-forum-result-box');
+                    if (resultBox) {
+                        resultBox.innerHTML = `
+                            <div style="font-weight:700; color:#dc2626; margin-bottom:4px;">❌ 115 离线推送未就绪</div>
+                            <div style="margin-bottom:6px;">${escapeHtml(tip)}</div>
+                            <div>已提取 <b>${allLinks.length}</b> 条磁力链接并复制至剪贴板。<a href="https://115.com/" target="_blank" rel="noopener" style="font-weight:600; text-decoration:underline;">点此前往 115.com 登录</a></div>
+                        `;
+                    }
+                    return;
+                }
+
+                // 3. 分批推送到 115 离线任务
+                const CHUNK_SIZE = 30;
+                let totalSuccess = 0;
+                let totalFailed = 0;
+                const taskResults = [];
+                let commonError = '';
+                const targetCid = (state.wpPathId || '').trim();
+
+                for (let i = 0; i < allLinks.length; i += CHUNK_SIZE) {
+                    if (activeAbortCtrl.signal.aborted) break;
+                    const chunk = allLinks.slice(i, i + CHUNK_SIZE);
+                    if (pushBtn) pushBtn.textContent = `推送中 (${i}/${allLinks.length})...`;
+
+                    const pushRes = await submit115OfflineBatch(chunk, {
+                        sign: spaceInfo.sign,
+                        time: spaceInfo.time,
+                        uid: spaceInfo.uid,
+                        wpPathId: targetCid
+                    });
+
+                    const parsed = parse115OfflineResponse(pushRes.data);
+                    if (pushRes.ok && parsed.ok) {
+                        totalSuccess += parsed.successCount;
+                        totalFailed += parsed.failedCount;
+                        if (parsed.results.length > 0) taskResults.push(...parsed.results);
+                    } else {
+                        totalFailed += chunk.length;
+                        commonError = pushRes.error || parsed.errorMsg || '提交失败';
+                    }
+                }
+
+                const destName = targetCid ? `CID: ${targetCid}` : '默认云下载目录';
+                const summaryMsg = totalSuccess > 0
+                    ? `🎉 成功推送 ${totalSuccess}/${allLinks.length} 条离线任务到 115 (${destName})！`
+                    : `⚠️ 115 离线推送失败: ${commonError || '请检查 115 会员权限或配额'}`;
+
+                showForumToast(summaryMsg, 3500);
+
+                const resultBox = document.getElementById('av-forum-result-box');
+                if (resultBox) {
+                    const wrap = document.createElement('div');
+                    const titleEl = document.createElement('div');
+                    titleEl.style.fontWeight = '700';
+                    titleEl.style.color = totalSuccess > 0 ? '#15803d' : '#dc2626';
+                    titleEl.textContent = summaryMsg;
+                    wrap.appendChild(titleEl);
+
+                    const subInfo = document.createElement('div');
+                    subInfo.style.marginTop = '4px';
+                    subInfo.style.color = '#475569';
+                    subInfo.textContent = `共从 ${successPostCount}/${posts.length} 篇帖子中提取 ${allLinks.length} 条链接（已自动同步复制到剪贴板备用）。`;
+                    wrap.appendChild(subInfo);
+
+                    if (taskResults.length > 0) {
+                        const ul = document.createElement('ul');
+                        ul.style.maxHeight = '140px';
+                        ul.style.overflowY = 'auto';
+                        taskResults.slice(0, 15).forEach(t => {
+                            const li = document.createElement('li');
+                            li.textContent = `${t.name || t.url.substring(0, 40) + '...'} - ${t.state === 1 ? '✅ 添加成功' : `❌ ${t.errorMsg || '失败'}`}`;
+                            ul.appendChild(li);
+                        });
+                        if (taskResults.length > 15) {
+                            const liMore = document.createElement('li');
+                            liMore.textContent = `... 以及其余 ${taskResults.length - 15} 条`;
+                            ul.appendChild(liMore);
+                        }
+                        wrap.appendChild(ul);
+                    }
+                    resultBox.replaceChildren(wrap);
+                }
+            } finally {
+                activeAbortCtrl = null;
+                if (pushBtn) {
+                    pushBtn.classList.remove('av-forum-btn-danger');
+                    pushBtn.classList.add('av-forum-btn-primary');
+                }
+                if (extractBtn) extractBtn.disabled = false;
+                updatePanelStats();
+            }
+        }
+
         function renderPanel() {
             const existing = document.getElementById('av-forum-panel');
             if (existing) existing.remove();
@@ -5879,7 +6237,12 @@
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;">
                     <button id="av-forum-update-pill" class="av-forum-btn" style="display:none;background:#fef3c7;color:#92400e;border-color:#fde68a;font-size:11px;padding:5px 8px;" title="点击打开油猴一键升级"></button>
-                    <button id="av-forum-extract-links" class="av-forum-btn av-forum-btn-success">提取全部磁力/ed2k</button>
+                    <button id="av-forum-push-115" class="av-forum-btn av-forum-btn-primary" style="background:#2563eb;color:#ffffff;font-weight:700;">🚀 推送全部到 115 离线</button>
+                    <button id="av-forum-extract-links" class="av-forum-btn av-forum-btn-success">📋 提取全部磁力/ed2k</button>
+                    <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:#64748b;margin:1px 0;">
+                        <span style="white-space:nowrap;" title="离线保存到的 115 文件夹 CID，留空自动存入默认云下载目录">115目标CID:</span>
+                        <input id="av-forum-cid-input" type="text" placeholder="留空默认云下载" value="${escapeHtml(state.wpPathId || '')}" style="flex:1;min-width:0;padding:2px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:11px;box-sizing:border-box;color:#0f172a;background:#ffffff;">
+                    </div>
                     <div class="av-forum-btn-grid">
                         <button id="av-forum-select-all" class="av-forum-btn av-forum-btn-neutral">全选/清空</button>
                         <button id="av-forum-select-unowned" class="av-forum-btn av-forum-btn-neutral" title="排除[115已有]番号贴，勾选其余帖子">仅勾未拥有</button>
@@ -5903,6 +6266,11 @@
                 state.collapsed = true;
                 saveForumState();
                 renderPanel();
+            });
+            panel.querySelector('#av-forum-push-115').addEventListener('click', handlePushTo115);
+            panel.querySelector('#av-forum-cid-input').addEventListener('input', (e) => {
+                state.wpPathId = e.target.value.trim();
+                saveForumState();
             });
             panel.querySelector('#av-forum-extract-links').addEventListener('click', handleExtractResources);
             panel.querySelector('#av-forum-select-all').addEventListener('click', () => {
@@ -6040,6 +6408,8 @@
             parseFc2PageHtml,
             buildDmmCandidatePosterUrls,
             buildPosterFetchPlan,
+            build115OfflinePayload,
+            parse115OfflineResponse,
             compareSemver,
             parseUserscriptVersionFromMeta
         };

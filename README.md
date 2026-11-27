@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Supported-green.svg)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-5.4.0-blue.svg)](https://github.com/thevipsong/115-av-dedup-helper)
+[![Version](https://img.shields.io/badge/Version-5.5.0-blue.svg)](https://github.com/thevipsong/115-av-dedup-helper)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/thevipsong/115-av-dedup-helper/pulls)
 
 [核心特性](#-核心特性) • [界面预览](#-界面预览) • [安装方式](#-安装指南) • [使用教程](#-使用教程) • [版本记录](#-版本演进记录) • [免责声明](#-免责声明)
@@ -63,7 +63,8 @@
   - **智能抗噪过滤**：自动剥离 `489155.com@` 发布站网址水印、压制后缀（`_4k060fps`、`_AI修复`、`-C`、`中文字幕` 等）。
   - **括号深度解析**：完美支持 `[MIDE-360]...`、`(CHO-001)...` 等包裹在括号开头的番号格式。
 
-- 🌐 **98堂 / 色花堂 论坛浏览增强与批量磁力提取 (v5.2 新增)**
+- 🌐 **98堂 / 色花堂 论坛浏览增强 & 一键推送到 115 离线 (v5.5 新增)**
+  - **🚀 一键推送到 115 离线下载**：一键将勾选或本页帖子的磁力/ed2k批量提交至 115 网盘离线任务，支持自定义设置 115 目标文件夹 CID（留空自动存入默认云下载目录），免去复制粘贴的繁琐操作，彻底打通收割闭环！
   - **批量提取磁力 / ed2k / 附件**：受控并发抓取已选或全部帖子内容，自动提取代码块磁力、Base32/Hex 磁力、`ed2k` 链接，并可联动下载 `.torrent/.zip/.rar/.7z/.txt` 附件，失败帖子会在悬浮窗内集中列出可点链接。
   - **分类快选 + 时间筛选**：列表行首自动插入复选框与顶部快选栏（一天内 / 两天内 / 三天内 / 七天内 / 一个月内），支持全选/清空快速管理。
   - **115 曲库跨站联动 `[115已有]`**：在 `115.com` 扫描后自动将已拥有番号同步至 Tampermonkey 跨站存储；逛论坛时自动为已在网盘里的帖子贴上绿色 **`115已有`** 徽章，支持 **【仅勾未拥有】** 跳过重复收割！
@@ -184,6 +185,13 @@ node --test tests/parser.test.js
 ---
 
 ## 📑 版本演进记录
+
+### v5.5.0 (生态闭环大版本 · 论坛端一键推送到 115 离线下载 · 目标 CID 定向保存)
+- **🚀 论坛端新增「一键推送到 115 离线下载」**：
+  - 勾选帖子或全选本页后，点击 **【🚀 推送到 115 离线】** 按钮即可自动抓取磁力/ed2k并批量直推 115 云下载队列；
+  - 采用 115 官方离线鉴权通道（动态获取 `sign` / `time` 凭据），支持 30 条/批分片安全提交并防御超限；
+  - 支持在工作台面板直接输入 **【115目标CID】**（自动持久化记忆），离线任务直接定向存入指定的网盘子目录（留空自动存入默认云下载目录）；
+  - 离线推送成功后，所有磁力链接同步复制到系统剪贴板备用，并有详细任务结果列表；若未登录 115 自动弹出醒目登录引导。
 
 ### v5.4.0 (极简纯粹升级 · 取消列表海报悬浮检索 · 消除悬停卡顿与网络开销)
 - **⚡ 移除列表行海报悬浮检索与后台预热**：
