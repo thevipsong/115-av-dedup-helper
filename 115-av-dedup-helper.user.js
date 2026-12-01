@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         老司机工作台
 // @namespace    https://github.com/thevipsong/115-av-dedup-helper
-// @version      5.5.0
-// @description  老司机工作台：专为115网盘与98堂/色花堂打造的一体化影库整理神器。网盘端支持SHA1同源查重、智能优选、模板重命名、归档提取、夜间模式、清单查漏与Anti-WAF装甲；论坛端支持版块与时间快选、批量提取磁力/ed2k/附件、一键推送到115离线下载，并跨站自动标记[115已有]，内置自动检查与一键升级。
+// @version      5.6.0
+// @description  老司机工作台：专为115网盘与98堂/色花堂打造的一体化影库整理神器。网盘端支持SHA1同源查重、智能优选、模板重命名、归档提取、批量离线推送、夜间模式、清单查漏与Anti-WAF装甲；论坛端支持版块与时间快选、批量提取磁力/ed2k/附件、一键推送到115离线下载，并跨站自动标记[115已有]，内置自动检查与一键升级。
 // @author       thevipsong
 // @license      MIT
 // @icon         data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22b%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231e293b%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236366f1%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232563eb%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23818cf8%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2214%22%20fill%3D%22url(%23b)%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2214%22%20width%3D%2226%22%20height%3D%2233%22%20rx%3D%224.5%22%20transform%3D%22rotate(-10%2028%2030.5)%22%20fill%3D%22url(%23c)%22%20opacity%3D%22.92%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2217%22%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%225.5%22%20fill%3D%22rgba(148%2C163%2C184%2C.18)%22%20stroke%3D%22rgba(226%2C232%2C240%2C.45)%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%2231%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22url(%23r)%22%20stroke-width%3D%222.2%22%2F%3E%3Crect%20x%3D%2228.5%22%20y%3D%2227%22%20width%3D%2211%22%20height%3D%228%22%20rx%3D%221.8%22%20fill%3D%22none%22%20stroke%3D%22%23e0f2fe%22%20stroke-width%3D%221.6%22%2F%3E%3Cpolygon%20points%3D%2232.8%2C29.1%2036.6%2C31%2032.8%2C32.9%22%20fill%3D%22%23e0f2fe%22%2F%3E%3Cpath%20d%3D%22M48%209.5L49.4%2013.6L53.5%2015L49.4%2016.4L48%2020.5L46.6%2016.4L42.5%2015L46.6%2013.6Z%22%20fill%3D%22%2334d399%22%2F%3E%3C%2Fsvg%3E
@@ -40,7 +40,7 @@
 (function () {
     'use strict';
 
-    const APP_VERSION = '5.5.0';
+    const APP_VERSION = '5.6.0';
     const SCRIPT_UPDATE_META_URL = 'https://raw.githubusercontent.com/thevipsong/115-av-dedup-helper/main/115-av-dedup-helper.meta.js';
     const SCRIPT_UPDATE_CDN_META_URL = 'https://cdn.jsdelivr.net/gh/thevipsong/115-av-dedup-helper@main/115-av-dedup-helper.meta.js';
     const SCRIPT_UPDATE_DOWNLOAD_URL = 'https://raw.githubusercontent.com/thevipsong/115-av-dedup-helper/main/115-av-dedup-helper.user.js';
@@ -473,6 +473,34 @@
         const nowDay = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
         const diffDays = Math.ceil((nowDay.getTime() - postDay.getTime()) / (1000 * 60 * 60 * 24));
         return diffDays < maxDays;
+    }
+
+    function parseBatchOfflineLinks(rawText) {
+        const lines = String(rawText || '').split(/\r?\n/);
+        const links = [];
+        const seen = new Set();
+        let totalLines = 0;
+        let skippedCount = 0;
+
+        for (const raw of lines) {
+            let line = raw.trim();
+            if (!line) continue;
+            totalLines++;
+            if ((line.startsWith('"') && line.endsWith('"')) || (line.startsWith("'") && line.endsWith("'"))) {
+                line = line.slice(1, -1).trim();
+            }
+            if (!/^magnet:\?/i.test(line) && !/^ed2k:\/\//i.test(line) && !/^https?:\/\//i.test(line)) {
+                skippedCount++;
+                continue;
+            }
+            const btih = /^magnet:/i.test(line) ? extractBtihKey(line) : '';
+            const dedupKey = btih ? `btih:${btih}` : line.toLowerCase();
+            if (seen.has(dedupKey)) continue;
+            seen.add(dedupKey);
+            links.push(line);
+        }
+
+        return { links, totalLines, skippedCount };
     }
 
     function build115OfflinePayload({ links = [], sign = '', time = '', uid = '', wpPathId = '' } = {}) {
@@ -3638,6 +3666,7 @@
                         <span id="dedup-cache-pill" style="display:none; font-size:11px; color:var(--av-green-fg); background:var(--av-green-bg); border:1px solid var(--av-green-border); padding:2px 8px; border-radius:999px; font-weight:600; align-items:center; gap:4px;"></span>
                     </div>
                     <div style="display:flex; align-items:center; gap:8px;">
+                        <button id="btn-open-batch-offline" class="header-icon-btn" title="批量导入磁力/ed2k链接并分批推送到115离线下载">🚀 批量离线</button>
                         <button id="btn-open-export" class="header-icon-btn" title="导出番号库 (TXT/CSV/Markdown) 或查漏比对">${ICONS.download} 导出 / 对比</button>
                         <button id="btn-open-history" class="header-icon-btn" title="查看最近重命名历史并支持一键撤销还原">${ICONS.undo} 撤销记录</button>
                         <button id="btn-open-settings" class="header-icon-btn" title="配置模板、自定义前缀、忽略目录与深色模式">${ICONS.settings} 偏好设置</button>
@@ -3853,6 +3882,7 @@
         document.getElementById('btn-batch-archive').onclick = openArchiveDialog;
         document.getElementById('btn-batch-delete').onclick = runDeleteDups;
         document.getElementById('btn-open-settings').onclick = openSettingsDialog;
+        document.getElementById('btn-open-batch-offline').onclick = openBatchOfflineDialog;
         document.getElementById('btn-open-export').onclick = openExportDialog;
         document.getElementById('btn-open-history').onclick = openHistoryDialog;
 
@@ -5295,6 +5325,173 @@
         };
     }
 
+    function openBatchOfflineDialog() {
+        const currentCid = getCurrentCid();
+        const overlay = document.createElement('div');
+        Object.assign(overlay.style, {
+            position: 'fixed', inset: '0', backgroundColor: 'rgba(15,23,42,0.7)', backdropFilter: 'blur(6px)',
+            zIndex: '200000', display: 'flex', justifyContent: 'center', alignItems: 'center',
+            fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        });
+
+        overlay.innerHTML = `
+            <div class="av-modal-surface" style="width:680px; max-width:95vw; border-radius:14px; border:1px solid var(--av-border); overflow:hidden; box-shadow:0 24px 56px rgba(0,0,0,0.28);">
+                <div style="padding:16px 24px; border-bottom:1px solid var(--av-border); display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:8px; font-size:15px; font-weight:700;">🚀 批量离线推送到 115 网盘</div>
+                    <button id="boff-close" class="av-subsurface" style="border:1px solid var(--av-border); width:28px; height:28px; border-radius:6px; font-size:16px; cursor:pointer; color:var(--av-text-muted);">&times;</button>
+                </div>
+                <div class="av-subsurface" style="padding:18px 24px; display:flex; flex-direction:column; gap:12px;">
+                    <div style="display:grid; grid-template-columns:1.4fr 0.8fr 0.8fr; gap:10px;">
+                        <div>
+                            <div style="font-size:12px; font-weight:600; color:var(--av-text-secondary); margin-bottom:4px;">目标文件夹 CID (留空或 0 为默认云下载)</div>
+                            <input id="boff-cid" class="av-input" type="text" value="${escapeHtml(currentCid !== '0' ? currentCid : '')}" placeholder="例如: 3530807077989516859" style="width:100%; box-sizing:border-box; padding:7px 10px; border-radius:6px; font-size:12px; font-family:ui-monospace, monospace;">
+                        </div>
+                        <div>
+                            <div style="font-size:12px; font-weight:600; color:var(--av-text-secondary); margin-bottom:4px;">每批推送条数</div>
+                            <input id="boff-batch-size" class="av-input" type="number" min="1" max="100" value="50" style="width:100%; box-sizing:border-box; padding:7px 10px; border-radius:6px; font-size:12px;">
+                        </div>
+                        <div>
+                            <div style="font-size:12px; font-weight:600; color:var(--av-text-secondary); margin-bottom:4px;">批次间隔 (毫秒)</div>
+                            <input id="boff-delay" class="av-input" type="number" min="300" max="10000" step="100" value="1200" style="width:100%; box-sizing:border-box; padding:7px 10px; border-radius:6px; font-size:12px;">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <span style="font-size:12px; font-weight:600; color:var(--av-text-secondary);">粘贴链接列表（每行一条 magnet / ed2k / http，自动去引号与去重）</span>
+                            <label class="av-input" style="padding:4px 10px; border-radius:6px; font-size:11px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px;">
+                                📂 从本地文件导入 (.txt)
+                                <input id="boff-file" type="file" accept=".txt,.csv,.log,text/plain" style="display:none;">
+                            </label>
+                        </div>
+                        <textarea id="boff-links" class="av-input" rows="10" style="width:100%; box-sizing:border-box; padding:10px; border-radius:8px; font-family:ui-monospace, monospace; font-size:11px; line-height:1.45;" placeholder="ed2k://|file|...&#10;magnet:?xt=urn:btih:..."></textarea>
+                    </div>
+
+                    <div id="boff-stats" style="font-size:12px; color:var(--av-text-muted);">等待输入或导入链接...</div>
+                </div>
+                <div style="padding:14px 24px; border-top:1px solid var(--av-border); display:flex; justify-content:flex-end; gap:10px;">
+                    <button id="boff-cancel" class="av-input" style="padding:7px 16px; border-radius:6px; font-size:13px; cursor:pointer;">关闭</button>
+                    <button id="boff-start" style="padding:7px 20px; border:none; background:#2563eb; color:#fff; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer;">🚀 开始分批推送</button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(overlay);
+        const close = attachModalCloseBehavior(overlay, () => overlay.remove());
+        overlay.querySelector('#boff-close').onclick = close;
+        overlay.querySelector('#boff-cancel').onclick = close;
+
+        const linksEl = overlay.querySelector('#boff-links');
+        const batchSizeEl = overlay.querySelector('#boff-batch-size');
+        const statsEl = overlay.querySelector('#boff-stats');
+
+        const refreshStats = () => {
+            const parsed = parseBatchOfflineLinks(linksEl.value);
+            const batchSize = Math.max(1, Math.min(100, parseInt(batchSizeEl.value, 10) || 50));
+            const batchCount = parsed.links.length > 0 ? Math.ceil(parsed.links.length / batchSize) : 0;
+            if (parsed.links.length === 0) {
+                statsEl.innerHTML = parsed.totalLines > 0
+                    ? `<span style="color:var(--av-rose-fg);">未识别到有效的 magnet / ed2k / http 链接（已跳过 ${parsed.skippedCount} 行）</span>`
+                    : '等待输入或导入链接...';
+            } else {
+                const skipTip = parsed.skippedCount > 0 ? `，已忽略无效行 ${parsed.skippedCount} 条` : '';
+                statsEl.innerHTML = `已识别有效去重链接 <b style="color:var(--av-blue-fg);">${parsed.links.length}</b> 条，将分为 <b>${batchCount}</b> 批（每批最多 ${batchSize} 条）推送${skipTip}`;
+            }
+            return parsed;
+        };
+
+        linksEl.oninput = refreshStats;
+        batchSizeEl.oninput = refreshStats;
+
+        overlay.querySelector('#boff-file').onchange = (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                linksEl.value = String(ev.target.result || '');
+                refreshStats();
+            };
+            reader.readAsText(file, 'UTF-8');
+        };
+
+        overlay.querySelector('#boff-start').onclick = async () => {
+            const parsed = refreshStats();
+            if (parsed.links.length === 0) {
+                await uiAlert('请先粘贴链接或导入包含 magnet / ed2k 链接的文本文件！', '提示', 'info');
+                return;
+            }
+            const targetCid = overlay.querySelector('#boff-cid').value.trim();
+            const batchSize = Math.max(1, Math.min(100, parseInt(batchSizeEl.value, 10) || 50));
+            const delayMs = Math.max(300, Math.min(10000, parseInt(overlay.querySelector('#boff-delay').value, 10) || 1200));
+            const total = parsed.links.length;
+            const totalBatches = Math.ceil(total / batchSize);
+
+            const confirmOk = await uiConfirm(
+                `准备将 ${total} 条链接分 ${totalBatches} 批（每批 ${batchSize} 条）推送到 115 离线下载。\n目标目录: ${targetCid && targetCid !== '0' ? `CID ${targetCid}` : '默认云下载目录'}`,
+                '确认批量离线推送',
+                false,
+                'info'
+            );
+            if (!confirmOk) return;
+
+            const progress = showBatchProgressModal(`正在批量推送 115 离线 (${total} 条)...`);
+            let successCount = 0;
+            let failedCount = 0;
+            const failedMsgs = [];
+
+            try {
+                progress.update(0, total, '正在获取 115 离线鉴权凭据...');
+                const spaceInfo = await request115OfflineSpace();
+                if (!spaceInfo.ok) {
+                    progress.close();
+                    await uiAlert(`获取 115 离线凭据失败：${spaceInfo.error || '请确认已登录 115.com'}`, '离线推送终止', 'alert');
+                    return;
+                }
+
+                for (let i = 0; i < total; i += batchSize) {
+                    if (progress.isAborted()) break;
+                    const batchIdx = Math.floor(i / batchSize) + 1;
+                    const chunk = parsed.links.slice(i, i + batchSize);
+                    progress.update(i, total, `正在推送第 ${batchIdx}/${totalBatches} 批 (${chunk.length} 条)...`);
+
+                    const pushRes = await submit115OfflineBatch(chunk, {
+                        sign: spaceInfo.sign,
+                        time: spaceInfo.time,
+                        uid: spaceInfo.uid,
+                        wpPathId: targetCid
+                    });
+
+                    const parsedResp = parse115OfflineResponse(pushRes.data);
+                    if (pushRes.ok && parsedResp.ok) {
+                        const batchOk = parsedResp.total > 0 ? parsedResp.successCount : chunk.length;
+                        const batchFail = parsedResp.total > 0 ? parsedResp.failedCount : 0;
+                        successCount += batchOk;
+                        failedCount += batchFail;
+                        if (parsedResp.results && parsedResp.results.length > 0) {
+                            parsedResp.results.filter(r => r.state !== 1).slice(0, 5).forEach(r => {
+                                failedMsgs.push(`${r.name || r.url.slice(0, 32)}: ${r.errorMsg || '失败'}`);
+                            });
+                        }
+                    } else {
+                        failedCount += chunk.length;
+                        failedMsgs.push(`第 ${batchIdx} 批失败: ${pushRes.error || parsedResp.errorMsg || '接口拒绝'}`);
+                    }
+
+                    progress.update(Math.min(i + chunk.length, total), total, `已完成第 ${batchIdx}/${totalBatches} 批（成功 ${successCount}，失败 ${failedCount}）`);
+                    if (i + batchSize < total && !progress.isAborted()) {
+                        await sleep(delayMs);
+                    }
+                }
+            } finally {
+                progress.close();
+            }
+
+            const summary = `批量离线推送完成！\n成功提交: ${successCount} 条\n失败/跳过: ${failedCount} 条` +
+                (failedMsgs.length > 0 ? `\n\n部分失败详情:\n${failedMsgs.slice(0, 8).join('\n')}` : '');
+            await uiAlert(summary, failedCount === 0 ? '全部推送成功' : '推送完成（含部分失败）', failedCount > 0 && successCount === 0 ? 'alert' : 'info');
+        };
+    }
+
     function openHistoryDialog() {
         const list = getRenameHistory();
         const overlay = document.createElement('div');
@@ -6410,6 +6607,7 @@
             buildPosterFetchPlan,
             build115OfflinePayload,
             parse115OfflineResponse,
+            parseBatchOfflineLinks,
             compareSemver,
             parseUserscriptVersionFromMeta
         };

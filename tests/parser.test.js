@@ -45,12 +45,13 @@ const {
     buildPosterFetchPlan,
     build115OfflinePayload,
     parse115OfflineResponse,
+    parseBatchOfflineLinks,
     compareSemver,
     parseUserscriptVersionFromMeta
 } = require('../115-av-dedup-helper.user.js');
 
 test('版本号导出校验', () => {
-    assert.equal(APP_VERSION, '5.5.0');
+    assert.equal(APP_VERSION, '5.6.0');
 });
 
 test('标准有码、特异片商及自定义前缀/屏蔽词识别', () => {
@@ -563,4 +564,20 @@ test('115 离线下载 Payload 组装与响应解析校验', () => {
     assert.equal(parsedFail.successCount, 0);
     assert.equal(parsedFail.failedCount, 1);
     assert.equal(parsedFail.errorMsg, '该功能为 VIP 专享');
+
+    // 6. 批量离线文本解析（去引号、去重、无效行过滤）
+    const rawBatch = [
+        '',
+        '"ed2k://|file|SONE-012.mp4|5454622325|C9C4DDC7C08C84D472A6D8845B18ECAB|/"',
+        '  ed2k://|file|SONE-012.mp4|5454622325|C9C4DDC7C08C84D472A6D8845B18ECAB|/  ',
+        'magnet:?xt=urn:btih:198ff1147858f76d6c16ac9eb2cc74a19c136d75&dn=SGKI-108',
+        'magnet:?xt=urn:btih:198FF1147858F76D6C16AC9EB2CC74A19C136D75',
+        '# comment line',
+        'https://example.com/file.torrent'
+    ].join('\n');
+    const batchParsed = parseBatchOfflineLinks(rawBatch);
+    assert.equal(batchParsed.totalLines, 6);
+    assert.equal(batchParsed.skippedCount, 1);
+    assert.equal(batchParsed.links.length, 3);
+    assert.equal(batchParsed.links[0], 'ed2k://|file|SONE-012.mp4|5454622325|C9C4DDC7C08C84D472A6D8845B18ECAB|/');
 });

@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-Supported-green.svg)](https://www.tampermonkey.net/)
-[![Version](https://img.shields.io/badge/Version-5.5.0-blue.svg)](https://github.com/thevipsong/115-av-dedup-helper)
+[![Version](https://img.shields.io/badge/Version-5.6.0-blue.svg)](https://github.com/thevipsong/115-av-dedup-helper)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/thevipsong/115-av-dedup-helper/pulls)
 
 [核心特性](#-核心特性) • [界面预览](#-界面预览) • [安装方式](#-安装指南) • [使用教程](#-使用教程) • [版本记录](#-版本演进记录) • [免责声明](#-免责声明)
@@ -185,6 +185,12 @@ node --test tests/parser.test.js
 ---
 
 ## 📑 版本演进记录
+
+### v5.6.0 (网盘端新增「批量离线推送」· 支持文件导入与自定义分批推送)
+- **🚀 115 网盘端新增【🚀 批量离线】工具**：
+  - 顶栏新增快捷入口，支持直接粘贴多行 `magnet` / `ed2k` / `http` 链接或点击 **【📂 从本地文件导入 (.txt)】**；
+  - 自动清理每行首尾多余双引号/空格、跳过无效注释行并按 BTIH/URL 去重；
+  - 支持自定义 **目标文件夹 CID**（留空或 `0` 默认存入云下载）、**每批推送条数**（默认 50 条）与 **批次间隔毫秒**，配合全局进度条与随时中止按钮平稳提交。
 
 ### v5.5.0 (生态闭环大版本 · 论坛端一键推送到 115 离线下载 · 目标 CID 定向保存)
 - **🚀 论坛端新增「一键推送到 115 离线下载」**：
