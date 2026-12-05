@@ -10,10 +10,9 @@
 // @supportURL   https://github.com/thevipsong/115-av-dedup-helper/issues
 // @updateURL    https://raw.githubusercontent.com/thevipsong/115-av-dedup-helper/main/115-av-dedup-helper.meta.js
 // @downloadURL  https://raw.githubusercontent.com/thevipsong/115-av-dedup-helper/main/115-av-dedup-helper.user.js
-// @match        https://115.com/*
+// @match        https://*.115.com/*
 // @match        https://*.sehuatang.org/*
 // @match        https://*.sehuatang.net/*
-// @match        *://*/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_setValue
 // @grant        GM_getValue
@@ -25,7 +24,6 @@
 // @connect      avsox.click
 // @connect      jav321.com
 // @connect      dmm.co.jp
-// @connect      dmm.com
 // @connect      jdbstatic.com
 // @connect      airav.wiki
 // @connect      123av.com
@@ -33,7 +31,6 @@
 // @connect      fc2ppvdb.com
 // @connect      fc2cmadb.com
 // @connect      115.com
-// @connect      *
 // @run-at       document-end
 // ==/UserScript==
 
@@ -249,7 +246,7 @@
         return false;
     }
 
-    function isForumSiteContext(title, url) {
+    function isForumSiteContext(_title, url) {
         let host = '';
         if (url) {
             try {
@@ -260,10 +257,7 @@
             }
         }
         if (host === '115.com' || host.endsWith('.115.com')) return false;
-        const cleanTitle = String(title || '');
-        if (cleanTitle.includes('色花堂') || cleanTitle.includes('98堂')) return true;
-        if (/(^|\.)sehuatang\.(org|net)$/i.test(host)) return true;
-        return false;
+        return /(^|\.)sehuatang\.(org|net)$/i.test(host);
     }
 
     function parseForumUrlParams(url) {
@@ -2863,6 +2857,7 @@
                     method,
                     url,
                     data: body,
+                    anonymous: true,
                     headers: {
                         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
                         'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
@@ -2999,6 +2994,7 @@
                     method: 'GET',
                     url: imageUrl,
                     responseType: 'blob',
+                    anonymous: true,
                     headers: {
                         'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
                         ...(refererUrl ? { 'Referer': refererUrl } : {})

@@ -10,10 +10,9 @@
 // @supportURL   https://github.com/thevipsong/115-av-dedup-helper/issues
 // @updateURL    https://raw.githubusercontent.com/thevipsong/115-av-dedup-helper/main/115-av-dedup-helper.meta.js
 // @downloadURL  https://raw.githubusercontent.com/thevipsong/115-av-dedup-helper/main/115-av-dedup-helper.user.js
-// @match        https://115.com/*
+// @match        https://*.115.com/*
 // @match        https://*.sehuatang.org/*
 // @match        https://*.sehuatang.net/*
-// @match        *://*/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_setValue
 // @grant        GM_getValue
@@ -25,7 +24,6 @@
 // @connect      avsox.click
 // @connect      jav321.com
 // @connect      dmm.co.jp
-// @connect      dmm.com
 // @connect      jdbstatic.com
 // @connect      airav.wiki
 // @connect      123av.com
@@ -33,6 +31,5 @@
 // @connect      fc2ppvdb.com
 // @connect      fc2cmadb.com
 // @connect      115.com
-// @connect      *
 // @run-at       document-end
 // ==/UserScript==
