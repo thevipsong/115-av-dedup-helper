@@ -15,7 +15,7 @@
 
 <br/>
 
-<img src="./assets/preview.png" alt="老司机工作台界面预览" width="900" />
+<img src="./assets/preview-v5.6.0.png" alt="老司机工作台界面预览" width="900" />
 
 </div>
 
@@ -113,7 +113,7 @@
 展示扫描统计、同番号版本、画质标签、智能保留建议，以及 `SSIS-023 [PART1]` / `[PART2]` 的独立分组。
 
 <div align="center">
-  <img src="./assets/preview.png" alt="v5.6.0 115 工作台与重复番号分组" width="880" />
+  <img src="./assets/preview-v5.6.0.png" alt="v5.6.0 115 工作台与重复番号分组" width="880" />
 </div>
 
 ### 2. 全部已识别：紧凑列表
@@ -121,7 +121,7 @@
 无重复条目按单行展示，便于浏览番号、分集、画质、文件大小和修改时间。
 
 <div align="center">
-  <img src="./assets/preview-compact.png" alt="v5.6.0 紧凑文件列表" width="880" />
+  <img src="./assets/preview-compact-v5.6.0.png" alt="v5.6.0 紧凑文件列表" width="880" />
 </div>
 
 ### 3. 批量重命名：先预览再确认
@@ -129,7 +129,7 @@
 确认前对照原文件名与规范名；支持命名模板、字幕联动、重名冲突检查和撤销快照。
 
 <div align="center">
-  <img src="./assets/preview-rename.png" alt="v5.6.0 批量重命名预览" width="680" />
+  <img src="./assets/preview-rename-v5.6.0.png" alt="v5.6.0 批量重命名预览" width="680" />
 </div>
 
 ### 4. 批量离线：导入、去重与分批推送
@@ -137,7 +137,7 @@
 粘贴或导入链接后查看有效数量，设置目标目录 CID、批次大小和间隔，再开始提交。
 
 <div align="center">
-  <img src="./assets/preview-batch-offline.png" alt="v5.6.0 批量离线推送设置" width="680" />
+  <img src="./assets/preview-batch-offline-v5.6.0.png" alt="v5.6.0 批量离线推送设置" width="680" />
 </div>
 
 ### 5. 论坛端：标记已有番号并推送未拥有帖子
@@ -145,7 +145,7 @@
 列表可按分类和发布时间筛选；已在 115 影库中的番号显示 `115已有`，可一键选择其余帖子并推送到离线任务。
 
 <div align="center">
-  <img src="./assets/preview-forum.png" alt="98堂论坛增强面板与115已有标记" width="880" />
+  <img src="./assets/preview-forum-v5.6.0.png" alt="98堂论坛增强面板与115已有标记" width="880" />
 </div>
 
 ---
